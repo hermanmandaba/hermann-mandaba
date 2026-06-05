@@ -1,0 +1,253 @@
+import type { Lang } from "@/types";
+
+export type Translations = typeof fr;
+
+const fr = {
+  nav: {
+    about: "À propos",
+    tech: "Stack",
+    projects: "Projets",
+    process: "Process",
+    testimonials: "Avis",
+    faq: "FAQ",
+    cta: "Travailler ensemble",
+  },
+  hero: {
+    badge: "DEVELOPPEUR FULL-STACK & ENTREPRENEUR",
+    titleLine1: "Construisons ensemble",
+    titleHighlight: "vos solutions",
+    titleLine3: "numériques.",
+    description:
+      "Je conçois et développe des applications web modernes, performantes et évolutives de la maquette au déploiement en production.",
+    cta1: "Voir mes projets",
+    cta2: "Me contacter",
+    clientsLabel: "Ils m'ont fait confiance",
+  },
+  about: {
+    sectionLabel: "À propos",
+    titleLine1: "Coder avec",
+    titleHighlight: "intention",
+    titleLine3: ".",
+    expLabel: "Expérience pro",
+    p1: "Je suis Hermann Mandaba, développeur full-stack basé à Bangui, Republique Centraricaine. Passionné par l'intersection du design et de l'ingénierie, je crée des expériences web qui allient esthétique soignée et performance technique.",
+    p2: "Mon approche repose sur la clarté du code, l'attention portée à l'utilisateur final et la capacité à livrer des produits solides dans les délais. Chaque projet est une opportunité de pousser les limites du web moderne.",
+    availLabel: "Disponible pour des missions freelance",
+    tags: [
+      "React",
+      "Next.js",
+      "TypeScript",
+      "Node.js",
+      "UI/UX",
+      "API REST",
+      "PostgreSQL",
+      "Agile",
+    ],
+  },
+  tech: {
+    sectionLabel: "Stack Technique",
+    titleLine1: "Les outils que",
+    titleHighlight: "j'utilise",
+    titleLine3: ".",
+    subtitle:
+      "Un écosystème moderne, soigneusement choisi pour sa robustesse, sa scalabilité et l'expérience développeur.",
+    categoryLabels: {
+      frontend: "Frontend",
+      backend: "Backend",
+      devops: "DevOps",
+      environment: "Environnement",
+    },
+  },
+  projects: {
+    sectionLabel: "Projets",
+    titleLine1: "Ce que j'ai",
+    titleHighlight: "construit",
+    titleLine3: ".",
+    subtitle:
+      "Des projets réels, livrés à des clients ou construits en open source.",
+    demoLabel: "Voir le projet",
+    githubLabel: "GitHub",
+    ownerLabel: "Client",
+  },
+  process: {
+    sectionLabel: "Process de travail",
+    titleLine1: "Comment je",
+    titleHighlight: "travaille",
+    titleLine3: ".",
+    subtitle:
+      "Un processus itératif et transparent, conçu pour livrer de la valeur rapidement tout en maintenant une qualité de code irréprochable.",
+    cta: "Démarrer un projet",
+    showMore: "Voir toutes les étapes",
+    showLess: "Réduire",
+  },
+  testimonials: {
+    sectionLabel: "Témoignages",
+    titleLine1: "Ce qu'ils disent",
+    titleHighlight: "de moi",
+    titleLine3: ".",
+    subtitle:
+      "Des retours authentiques de clients et collaborateurs avec qui j'ai eu le plaisir de travailler.",
+    cta: "Démarrer un projet",
+  },
+  faq: {
+    sectionLabel: "FAQ",
+    titleLine1: "Questions",
+    titleHighlight: "fréquentes",
+    titleLine3: ".",
+    subtitle:
+      "Vous avez d'autres questions ? N'hésitez pas à me contacter directement, je répondrai sous 24h.",
+    cta: "Poser une question",
+  },
+  cta: {
+    sectionLabel: "Collaboration",
+    titleLine1: "Prêt à construire quelque chose",
+    titleHighlight: "d'exceptionnel",
+    titleLine3: " ?",
+    description:
+      "Discutons de votre projet. Une réponse garantie sous 24h. Appel découverte gratuit de 30 minutes.",
+    btn1: "Envoyer un email",
+    btn2: "Écrire sur WhatsApp",
+  },
+  footer: {
+    bio: "Développeur full-stack passionné par la création d'expériences web modernes et performantes.",
+    col1Title: "Navigation",
+    col1Links: ["À propos", "Stack technique", "Projets", "Process", "Témoignages", "FAQ"],
+    col2Title: "Services",
+    col2Links: ["Développement Web", "Applications SaaS", "APIs & Backend", "Consulting Tech"],
+    col3Title: "Contact",
+    col3Links: ["hello@hermann.dev", "LinkedIn", "GitHub", "Twitter / X"],
+    copyright: "© 2026 Hermann Mandaba. Developpeur Full-Stack & Entrepreneur",
+    legal: "Tous droits réservés.",
+  },
+  contact: {
+    namePlaceholder: "Votre nom",
+    emailPlaceholder: "votre@email.com",
+    subjectPlaceholder: "Objet du message",
+    messagePlaceholder: "Décrivez votre projet...",
+    budgetLabel: "Budget estimé",
+    budgetOptions: ["< 2 000€", "2 000€ – 5 000€", "5 000€ – 15 000€", "> 15 000€"],
+    submitLabel: "Envoyer le message",
+    successMessage: "Message envoyé ! Je vous répondrai sous 24h.",
+    errorMessage: "Une erreur est survenue. Veuillez réessayer.",
+  },
+};
+
+const en: Translations = {
+  nav: {
+    about: "About",
+    tech: "Stack",
+    projects: "Projects",
+    process: "Process",
+    testimonials: "Reviews",
+    faq: "FAQ",
+    cta: "Work together",
+  },
+  hero: {
+    badge: "FULL-STACK DEVELOPER & ENTREPRENEUR",
+    titleLine1: "Let's build",
+    titleHighlight: "your digital",
+    titleLine3: "solution.",
+    description:
+      "I design and build modern, performant, scalable web applications from wireframe to production deployment.",
+    cta1: "See my projects",
+    cta2: "Contact me",
+    clientsLabel: "They trusted me",
+  },
+  about: {
+    sectionLabel: "About me",
+    titleLine1: "Coding with",
+    titleHighlight: "intention",
+    titleLine3: ".",
+    expLabel: "Professional experience",
+    p1: "I'm Hermann Mandaba, a full-stack developer based in Bangui, Central African Republic. Passionate about the intersection of design and engineering, I build web experiences that combine refined aesthetics with technical performance.",
+    p2: "My approach is rooted in code clarity, attention to the end user, and the ability to ship solid products on time. Every project is an opportunity to push the boundaries of modern web development.",
+    availLabel: "Available for freelance missions",
+    tags: ["React", "Next.js", "TypeScript", "Node.js", "UI/UX", "REST API", "PostgreSQL", "Agile"],
+  },
+  tech: {
+    sectionLabel: "Tech Stack",
+    titleLine1: "Tools I",
+    titleHighlight: "use",
+    titleLine3: ".",
+    subtitle:
+      "A modern ecosystem, carefully chosen for its robustness, scalability and developer experience.",
+    categoryLabels: {
+      frontend: "Frontend",
+      backend: "Backend",
+      devops: "DevOps",
+      environment: "Environment",
+    },
+  },
+  projects: {
+    sectionLabel: "Projects",
+    titleLine1: "What I've",
+    titleHighlight: "built",
+    titleLine3: ".",
+    subtitle: "Real projects, delivered to clients or built as open source.",
+    demoLabel: "View project",
+    githubLabel: "GitHub",
+    ownerLabel: "Client",
+  },
+  process: {
+    sectionLabel: "Work Process",
+    titleLine1: "How I",
+    titleHighlight: "work",
+    titleLine3: ".",
+    subtitle:
+      "An iterative and transparent process, designed to deliver value quickly while maintaining impeccable code quality.",
+    cta: "Start a project",
+    showMore: "See all steps",
+    showLess: "Collapse",
+  },
+  testimonials: {
+    sectionLabel: "Testimonials",
+    titleLine1: "What they say",
+    titleHighlight: "about me",
+    titleLine3: ".",
+    subtitle:
+      "Authentic feedback from clients and collaborators I had the pleasure to work with.",
+    cta: "Start a project",
+  },
+  faq: {
+    sectionLabel: "FAQ",
+    titleLine1: "Frequently",
+    titleHighlight: "asked questions",
+    titleLine3: ".",
+    subtitle:
+      "Have more questions? Don't hesitate to contact me directly — I'll reply within 24 hours.",
+    cta: "Ask a question",
+  },
+  cta: {
+    sectionLabel: "Collaboration",
+    titleLine1: "Ready to build something",
+    titleHighlight: "exceptional",
+    titleLine3: "?",
+    description:
+      "Let's talk about your project. Guaranteed reply within 24h. Free 30-minute discovery call.",
+    btn1: "Send an email",
+    btn2: "Message on WhatsApp",
+  },
+  footer: {
+    bio: "Full-stack developer passionate about building modern, high-performance web experiences.",
+    col1Title: "Navigation",
+    col1Links: ["About", "Tech stack", "Projects", "Process", "Testimonials", "FAQ"],
+    col2Title: "Services",
+    col2Links: ["Web Development", "SaaS Applications", "APIs & Backend", "Tech Consulting"],
+    col3Title: "Contact",
+    col3Links: ["hello@hermann.dev", "LinkedIn", "GitHub", "Twitter / X"],
+    copyright: "© 2024 Hermann Mandaba. Designed & built with ♥",
+    legal: "All rights reserved.",
+  },
+  contact: {
+    namePlaceholder: "Your name",
+    emailPlaceholder: "your@email.com",
+    subjectPlaceholder: "Message subject",
+    messagePlaceholder: "Describe your project...",
+    budgetLabel: "Estimated budget",
+    budgetOptions: ["< $2,000", "$2,000 – $5,000", "$5,000 – $15,000", "> $15,000"],
+    submitLabel: "Send message",
+    successMessage: "Message sent! I'll reply within 24h.",
+    errorMessage: "An error occurred. Please try again.",
+  },
+};
+
+export const translations: Record<Lang, Translations> = { fr, en };
