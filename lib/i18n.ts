@@ -114,7 +114,11 @@ const fr = {
     col2Title: "Services",
     col2Links: ["Développement Web", "Applications SaaS", "APIs & Backend", "Consulting Tech"],
     col3Title: "Contact",
-    col3Links: ["hello@hermann.dev", "LinkedIn", "GitHub", "Twitter / X"],
+    col3Links: [
+      { label: "mandabaherman@gmail.com", href: "mailto:mandabaherman@gmail.com" },
+      { label: "LinkedIn", href: "https://www.linkedin.com/in/hermann-mandaba-547121371" },
+      { label: "GitHub", href: "https://github.com/hermanmandaba" },
+    ],
     copyright: "© 2026 Hermann Mandaba. Developpeur Full-Stack & Entrepreneur",
     legal: "Tous droits réservés.",
   },
@@ -233,8 +237,12 @@ const en: Translations = {
     col2Title: "Services",
     col2Links: ["Web Development", "SaaS Applications", "APIs & Backend", "Tech Consulting"],
     col3Title: "Contact",
-    col3Links: ["hello@hermann.dev", "LinkedIn", "GitHub", "Twitter / X"],
-    copyright: "© 2024 Hermann Mandaba. Designed & built with ♥",
+    col3Links: [
+      { label: "mandabaherman@gmail.com", href: "mailto:mandabaherman@gmail.com" },
+      { label: "LinkedIn", href: "https://www.linkedin.com/in/hermann-mandaba-547121371" },
+      { label: "GitHub", href: "https://github.com/hermanmandaba" },
+    ],
+    copyright: "© 2026 Hermann Mandaba. Full-Stack Developer & Entrepreneur",
     legal: "All rights reserved.",
   },
   contact: {

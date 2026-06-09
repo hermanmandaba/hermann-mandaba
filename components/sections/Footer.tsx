@@ -1,15 +1,14 @@
 "use client";
 
-import { Github, Linkedin, Twitter, Dribbble } from "lucide-react";
+import { Github, Linkedin, Mail } from "lucide-react";
 import { useLang } from "@/lib/context";
 
 const NAV_HREFS = ["#about", "#tech", "#projects", "#process", "#testimonials", "#faq"];
 
 const socials = [
-  { icon: Github, href: "https://github.com", label: "GitHub" },
-  { icon: Linkedin, href: "https://linkedin.com", label: "LinkedIn" },
-  { icon: Twitter, href: "https://twitter.com", label: "Twitter" },
-  { icon: Dribbble, href: "https://dribbble.com", label: "Dribbble" },
+  { icon: Linkedin, href: "https://www.linkedin.com/in/hermann-mandaba-547121371", label: "LinkedIn" },
+  { icon: Github, href: "https://github.com/hermanmandaba", label: "GitHub" },
+  { icon: Mail, href: "mailto:mandabaherman@gmail.com", label: "Email" },
 ];
 
 export function Footer() {
@@ -25,7 +24,7 @@ export function Footer() {
       className="border-t border-[var(--border)]"
       style={{ background: "color-mix(in srgb, var(--ink) 4%, var(--cream))" }}
     >
-      <div className="container-custom px-5 pt-16 pb-8">
+      <div className="container-custom pt-16 pb-8">
         {/* Top grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-[var(--border)] mb-8">
           {/* Brand */}
@@ -98,12 +97,14 @@ export function Footer() {
             </h4>
             <ul className="flex flex-col gap-3">
               {t.footer.col3Links.map((link) => (
-                <li key={link}>
+                <li key={link.label}>
                   <a
-                    href={link.includes("@") ? `mailto:${link}` : "#"}
-                    className="text-sm text-[var(--muted)] hover:text-[var(--violet)] transition-colors"
+                    href={link.href}
+                    target={link.href.startsWith("mailto") ? undefined : "_blank"}
+                    rel={link.href.startsWith("mailto") ? undefined : "noopener noreferrer"}
+                    className="text-sm text-[var(--muted)] hover:text-[var(--violet)] transition-colors break-all"
                   >
-                    {link}
+                    {link.label}
                   </a>
                 </li>
               ))}

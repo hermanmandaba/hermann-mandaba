@@ -76,7 +76,7 @@ export function Navbar() {
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
         className={cn(
-          "fixed top-0 left-0 right-0 z-50 px-5",
+          "fixed top-0 left-0 right-0 z-50",
           "backdrop-blur-xl border-b transition-all duration-300",
           scrolled ? "border-[var(--border)]" : "border-transparent",
           "nav-bg"

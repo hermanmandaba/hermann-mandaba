@@ -38,7 +38,7 @@ export function Hero() {
   return (
     <section
       id="hero"
-      className="relative min-h-screen flex flex-col justify-center px-5 overflow-hidden"
+      className="relative min-h-screen flex flex-col justify-center overflow-hidden"
     >
       {/* Background grid */}
       <div className="hero-grid" />
@@ -60,11 +60,11 @@ export function Hero() {
             initial="hidden"
             animate="show"
             custom={0.1}
-            className="inline-flex items-center gap-2 mb-8 px-4 py-2 border border-[var(--border)] rounded-full text-xs font-normal text-[var(--muted)] backdrop-blur-sm"
+            className="flex flex-wrap items-center justify-center gap-2 mb-8 px-4 py-2 border border-[var(--border)] rounded-full text-[10px] sm:text-xs font-normal text-[var(--muted)] backdrop-blur-sm max-w-full text-center"
             style={{ background: "color-mix(in srgb, var(--card) 60%, transparent)" }}
           >
-            <span className="w-1.5 h-1.5 rounded-full" />
-            {t.hero.badge}
+            <span className="w-1.5 h-1.5 rounded-full flex-shrink-0" />
+            <span>{t.hero.badge}</span>
           </motion.div>
 
           {/* Title */}

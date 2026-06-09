@@ -71,11 +71,11 @@
   .nav-bg { background-color: var(--nav-bg); }
 
   .section-padding {
-    @apply px-4 py-20 sm:px-5 sm:py-28;
+    @apply py-12 sm:py-20 lg:py-28;
   }
 
   .container-custom {
-    @apply max-w-[1200px] mx-auto px-2 sm:px-0;
+    @apply max-w-[1200px] mx-auto px-5 sm:px-6 lg:px-8;
   }
 
   .section-label {
@@ -203,10 +203,5 @@
   h1, h2, h3 {
     word-break: break-word;
     overflow-wrap: break-word;
-  }
-
-  .container-custom {
-    padding-left: 1rem;
-    padding-right: 1rem;
   }
 }
