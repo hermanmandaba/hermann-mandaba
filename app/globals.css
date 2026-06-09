@@ -75,7 +75,7 @@
   }
 
   .container-custom {
-    @apply max-w-[1200px] mx-auto px-5 sm:px-6 lg:px-8;
+    @apply max-w-[1200px] xl:max-w-[1440px] mx-auto px-5 sm:px-6 lg:px-8 xl:px-10;
   }
 
   .section-label {

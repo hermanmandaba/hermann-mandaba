@@ -53,7 +53,7 @@ export function Hero() {
       />
 
       <div className="container-custom w-full pt-24 pb-8 relative z-10">
-        <div className="max-w-3xl mx-auto flex flex-col items-center text-center">
+        <div className="max-w-4xl xl:max-w-5xl mx-auto flex flex-col items-center text-center">
           {/* Badge */}
           <motion.div
             variants={fadeUp}
@@ -74,7 +74,7 @@ export function Hero() {
             animate="show"
             custom={0.2}
             className="font-display font-extrabold leading-tight tracking-tighter mb-8"
-            style={{ fontSize: "clamp(2.6rem, 4.9vw, 4.9rem)", color: "var(--ink)" }}
+            style={{ fontSize: "clamp(2.6rem, 4.2vw, 5.5rem)", color: "var(--ink)" }}
           >
             {t.hero.titleLine1}
             <br />
@@ -91,7 +91,7 @@ export function Hero() {
             initial="hidden"
             animate="show"
             custom={0.35}
-            className="text-base sm:text-xl font-light leading-relaxed mb-10 max-w-2xl"
+            className="text-base sm:text-xl xl:text-2xl font-light leading-relaxed mb-10 max-w-2xl xl:max-w-3xl"
             style={{ color: "var(--muted)" }}
           >
             {t.hero.description}
