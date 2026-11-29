@@ -1,12 +1,13 @@
 "use client";
 
+import Image from "next/image";
 import { motion } from "framer-motion";
-import { ArrowRight, Mail } from "lucide-react";
+import { MessageSquare, ArrowDown, Github, Linkedin, Mail } from "lucide-react";
 import { useLang } from "@/lib/context";
-import { cn } from "@/lib/utils";
+import { scrollToId } from "@/lib/utils";
 
 const fadeUp = {
-  hidden: { opacity: 0, y: 28 },
+  hidden: { opacity: 0, y: 20 },
   show: (delay: number) => ({
     opacity: 1,
     y: 0,
@@ -14,170 +15,98 @@ const fadeUp = {
   }),
 };
 
-const CLIENT_LOGOS = [
-  { name: "IKOUE", url: "https://www.ikoue.com/en" },
-  { name: "BLANCHEMIND", url: "https://www.blanchemind.com/" },
-  { name: "YANN OUAFETE", url: "https://yannouafete.com/" },
-  { name: "EDEV", url: "https://www.edev-ca.com/" },
-  { name: "ADEV", url: "https://arnaudbayale.vercel.app/" },
-  { name: "CAFRINA", url: "https://www.cafrina.com/fr" },
+export const SOCIALS = [
+  { icon: Github, href: "https://github.com/hermanmandaba", label: "GitHub" },
+  { icon: Linkedin, href: "https://www.linkedin.com/in/hermann-mandaba-547121371", label: "LinkedIn" },
+  { icon: Mail, href: "mailto:mandabaherman@gmail.com", label: "Email" },
 ];
 
 export function Hero() {
   const { t } = useLang();
 
-  const scrollTo = (href: string) => {
-    const el = document.querySelector(href);
-    if (el) {
-      window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 72, behavior: "smooth" });
-    }
-  };
-
-  const duplicated = [...CLIENT_LOGOS, ...CLIENT_LOGOS];
-
   return (
-    <section
-      id="hero"
-      className="relative min-h-screen flex flex-col justify-center overflow-hidden"
-    >
-      {/* Background grid */}
-      <div className="hero-grid" />
+    <section id="hero" className="pt-16 sm:pt-24 pb-16 sm:pb-20">
+      <div className="column">
+        <motion.div
+          variants={fadeUp}
+          initial="hidden"
+          animate="show"
+          custom={0.05}
+          className="flex items-center gap-4 mb-5"
+        >
+          <div className="relative w-16 h-16 sm:w-20 sm:h-20 rounded-2xl overflow-hidden bg-[var(--accent-soft)] border border-[var(--border)] flex-shrink-0">
+            <Image src="/profile.png" alt="Hermann Mandaba" fill sizes="80px" className="object-cover" priority />
+          </div>
+          <span className="font-serif text-[var(--ink)] leading-none" style={{ fontSize: "clamp(1.9rem, 4vw, 2.6rem)" }}>
+            <span className="text-[var(--accent)]">H</span>ermann <span className="text-[var(--accent)]">M</span>andaba
+          </span>
+        </motion.div>
 
-      {/* Radial gradient */}
-      <div
-        className="absolute inset-0 pointer-events-none"
-        style={{
-          background:
-            "radial-gradient(ellipse 80% 60% at 60% 50%, color-mix(in srgb, var(--violet) 8%, transparent), transparent)",
-        }}
-      />
-
-      <div className="container-custom w-full pt-24 pb-8 relative z-10">
-        <div className="max-w-4xl xl:max-w-5xl mx-auto flex flex-col items-center text-center">
-          {/* Badge */}
-          <motion.div
-            variants={fadeUp}
-            initial="hidden"
-            animate="show"
-            custom={0.1}
-            className="flex flex-wrap items-center justify-center gap-2 mb-8 px-4 py-2 border border-[var(--border)] rounded-full text-[10px] sm:text-xs font-normal text-[var(--muted)] backdrop-blur-sm max-w-full text-center"
-            style={{ background: "color-mix(in srgb, var(--card) 60%, transparent)" }}
+        <motion.h1
+          variants={fadeUp}
+          initial="hidden"
+          animate="show"
+          custom={0.15}
+          className="font-serif text-[var(--ink)] leading-[1.1] tracking-tight max-w-2xl"
+          style={{ fontSize: "clamp(2.1rem, 5vw, 3.3rem)" }}
+        >
+          {t.hero.titleLine1}
+          <br />
+          {t.hero.titleLine2Before}{" "}
+          <span
+            className="inline-flex items-center justify-center align-middle -rotate-6 mx-1 w-[1.4em] h-[1.4em] p-[0.12em] rounded-[3px] shadow-[0_4px_10px_rgba(0,0,0,0.12)]"
+            style={{ background: "var(--note)" }}
           >
-            <span className="w-1.5 h-1.5 rounded-full flex-shrink-0" />
-            <span>{t.hero.badge}</span>
-          </motion.div>
+            <span className="font-hand text-[0.26em] leading-[1.05] text-center text-neutral-800">
+              {t.hero.note}
+            </span>
+          </span>{" "}
+          {t.hero.titleLine2After}
+          <br />
+          <span className="text-[var(--faint)]">{t.hero.titleMuted}</span>
+        </motion.h1>
 
-          {/* Title */}
-          <motion.h1
-            variants={fadeUp}
-            initial="hidden"
-            animate="show"
-            custom={0.2}
-            className="font-display font-extrabold leading-tight tracking-tighter mb-8"
-            style={{ fontSize: "clamp(2.6rem, 4.2vw, 5.5rem)", color: "var(--ink)" }}
-          >
-            {t.hero.titleLine1}
-            <br />
-            <em className="not-italic" style={{ color: "var(--violet)" }}>
-              {t.hero.titleHighlight}
-            </em>
-            <br />
-            {t.hero.titleLine3}
-          </motion.h1>
-
-          {/* Description */}
-          <motion.p
-            variants={fadeUp}
-            initial="hidden"
-            animate="show"
-            custom={0.35}
-            className="text-base sm:text-xl xl:text-2xl font-light leading-relaxed mb-10 max-w-2xl xl:max-w-3xl"
-            style={{ color: "var(--muted)" }}
-          >
-            {t.hero.description}
-          </motion.p>
-
-          {/* CTAs */}
-          <motion.div
-            variants={fadeUp}
-            initial="hidden"
-            animate="show"
-            custom={0.5}
-            className="flex gap-3 flex-wrap justify-center mb-16"
-          >
+        <motion.div
+          variants={fadeUp}
+          initial="hidden"
+          animate="show"
+          custom={0.3}
+          className="mt-10 flex flex-wrap items-center justify-between gap-6"
+        >
+          <div className="flex flex-wrap gap-3">
             <button
-              onClick={() => scrollTo("#projects")}
-              className={cn(
-                "inline-flex items-center gap-2 px-5 py-3 sm:px-6 sm:py-3.5 text-sm font-medium",
-                "bg-[var(--violet)] text-white border border-[var(--violet)] rounded-xl",
-                "hover:bg-[var(--violet-light)] hover:border-[var(--violet-light)]",
-                "transition-all hover:-translate-y-0.5",
-                "shadow-[0_8px_30px_color-mix(in_srgb,var(--violet)_28%,transparent)]"
-              )}
+              onClick={() => scrollToId("cta")}
+              className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-white rounded-lg bg-[var(--accent)] hover:bg-[var(--accent-hover)] transition-all hover:-translate-y-0.5 shadow-[0_8px_24px_-6px_var(--accent)]"
             >
+              <MessageSquare size={15} />
               {t.hero.cta1}
-              <ArrowRight size={15} />
             </button>
             <button
-              onClick={() => scrollTo("#cta")}
-              className={cn(
-                "inline-flex items-center gap-2 px-5 py-3 sm:px-6 sm:py-3.5 text-sm font-medium",
-                "bg-transparent border border-[var(--border)] rounded-xl",
-                "text-[var(--ink)]",
-                "hover:border-[var(--violet)] hover:text-[var(--violet)]",
-                "transition-all hover:-translate-y-0.5"
-              )}
+              onClick={() => scrollToId("projects")}
+              className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium rounded-lg text-[var(--ink)] bg-[var(--card)] border border-[var(--border)] hover:border-[var(--ink)] transition-all hover:-translate-y-0.5"
+              style={{ boxShadow: "var(--shadow)" }}
             >
-              <Mail size={15} />
               {t.hero.cta2}
+              <ArrowDown size={14} />
             </button>
-          </motion.div>
-        </div>
-      </div>
+          </div>
 
-      {/* Client logos marquee */}
-      <motion.div
-        variants={fadeUp}
-        initial="hidden"
-        animate="show"
-        custom={0.65}
-        className="relative z-10 w-full overflow-hidden py-6 border-t border-b border-[var(--border)]"
-        style={{ background: "color-mix(in srgb, var(--card) 50%, transparent)" }}
-      >
-        <p className="text-center text-xs uppercase tracking-widest text-[var(--muted)] mb-5 px-4">
-          {t.hero.clientsLabel}
-        </p>
-        <div className="flex">
-          <div className="flex gap-12 animate-marquee-clients whitespace-nowrap min-w-max">
-            {duplicated.map((client, i) => (
+          <div className="flex items-center gap-1">
+            {SOCIALS.map(({ icon: Icon, href, label }) => (
               <a
-                key={i}
-                href={client.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group inline-flex items-center gap-2 px-2 py-1 cursor-pointer"
+                key={label}
+                href={href}
+                target={href.startsWith("mailto") ? undefined : "_blank"}
+                rel={href.startsWith("mailto") ? undefined : "noopener noreferrer"}
+                aria-label={label}
+                className="w-8 h-8 flex items-center justify-center rounded-lg text-[var(--muted)] hover:text-[var(--accent)] hover:bg-[var(--soft)] transition-colors"
               >
-                <span
-                  className="font-display font-bold tracking-wider text-sm sm:text-base transition-colors"
-                  style={{ color: "var(--muted)" }}
-                  onMouseEnter={(e) => {
-                    (e.currentTarget as HTMLElement).style.color = "var(--violet)";
-                  }}
-                  onMouseLeave={(e) => {
-                    (e.currentTarget as HTMLElement).style.color = "var(--muted)";
-                  }}
-                >
-                  {client.name}
-                </span>
-                <span
-                  className="w-1 h-1 rounded-full opacity-30"
-                  style={{ background: "var(--muted)" }}
-                />
+                <Icon size={16} />
               </a>
             ))}
           </div>
-        </div>
-      </motion.div>
+        </motion.div>
+      </div>
     </section>
   );
 }

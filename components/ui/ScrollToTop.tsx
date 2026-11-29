@@ -27,13 +27,10 @@ export function ScrollToTop() {
           transition={{ duration: 0.25 }}
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
           aria-label="Retour en haut"
-          className="fixed bottom-6 right-6 z-50 w-12 h-12 rounded-full flex items-center justify-center text-white shadow-xl hover:-translate-y-1 transition-transform"
-          style={{
-            background: "var(--violet)",
-            boxShadow: "0 8px 30px color-mix(in srgb, var(--violet) 40%, transparent)",
-          }}
+          className="fixed bottom-6 right-6 z-50 w-11 h-11 rounded-full flex items-center justify-center bg-[var(--ink)] text-[var(--bg)] hover:-translate-y-1 transition-transform"
+          style={{ boxShadow: "var(--shadow)" }}
         >
-          <ArrowUp size={20} />
+          <ArrowUp size={18} />
         </motion.button>
       )}
     </AnimatePresence>

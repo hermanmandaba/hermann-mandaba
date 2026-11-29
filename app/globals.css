@@ -1,34 +1,45 @@
-@import url("https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,300;1,400&display=swap");
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
   :root {
-    --violet: #5847ff;
-    --violet-light: #7b6fff;
-    --violet-dim: #eae8ff;
-    --ink: #0c0c0e;
-    --cream: #f6f1e9;
-    --surface: #fdfbf8;
+    --accent: #ff6b1a;
+    --accent-hover: #f25a05;
+    --accent-soft: #fff1e7;
+    --ink: #141414;
+    --muted: #6f6f74;
+    --faint: #a3a3a8;
+    --bg: #ffffff;
+    --frame: #f3f3f4;
+    --soft: #f7f7f8;
     --card: #ffffff;
-    --muted: #6b6b78;
-    --border: rgba(12, 12, 14, 0.1);
-    --nav-bg: rgba(246, 241, 233, 0.85);
+    --border: rgba(20, 20, 20, 0.08);
+    --guide: rgba(20, 20, 20, 0.06);
+    --nav-bg: rgba(255, 255, 255, 0.8);
+    --note: #fde68a;
+    --shadow: 0 1px 2px rgba(20, 20, 20, 0.04), 0 12px 32px rgba(20, 20, 20, 0.06);
+
+    /* Legacy alias used by the cursor */
+    --violet: var(--accent);
   }
 
   .dark {
-    --violet: #7b6fff;
-    --violet-light: #9f96ff;
-    --violet-dim: #1a1730;
-    --ink: #f0ede6;
-    --cream: #0c0c0e;
-    --surface: #111114;
-    --card: #18181c;
-    --muted: #8a8a97;
-    --border: rgba(240, 237, 230, 0.1);
-    --nav-bg: rgba(12, 12, 14, 0.85);
+    --accent: #ff7a2e;
+    --accent-hover: #ff8c47;
+    --accent-soft: #2a1a10;
+    --ink: #f2f2f3;
+    --muted: #a0a0a8;
+    --faint: #6b6b73;
+    --bg: #0f0f11;
+    --frame: #0a0a0b;
+    --soft: #17171a;
+    --card: #141417;
+    --border: rgba(255, 255, 255, 0.08);
+    --guide: rgba(255, 255, 255, 0.05);
+    --nav-bg: rgba(15, 15, 17, 0.8);
+    --note: #d4b84a;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 32px rgba(0, 0, 0, 0.35);
   }
 
   html {
@@ -37,10 +48,15 @@
 
   body {
     @apply font-sans antialiased;
-    background-color: var(--cream);
+    background-color: var(--frame);
     color: var(--ink);
     transition: background-color 0.35s ease, color 0.35s ease;
     overflow-x: hidden;
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: #fff;
   }
 
   ::-webkit-scrollbar {
@@ -50,65 +66,49 @@
     background: transparent;
   }
   ::-webkit-scrollbar-thumb {
-    background: var(--violet);
+    background: var(--accent);
     border-radius: 2px;
-  }
-
-  * {
-    box-sizing: border-box;
   }
 }
 
 @layer utilities {
-  .text-ink { color: var(--ink); }
-  .text-muted { color: var(--muted); }
-  .text-violet { color: var(--violet); }
-  .bg-cream { background-color: var(--cream); }
-  .bg-surface { background-color: var(--surface); }
-  .bg-card { background-color: var(--card); }
-  .bg-violet-dim { background-color: var(--violet-dim); }
-  .border-default { border-color: var(--border); }
-  .nav-bg { background-color: var(--nav-bg); }
-
-  .section-padding {
-    @apply py-12 sm:py-20 lg:py-28;
+  /* White "page" sitting on a light gray frame, like the mockup */
+  .page-sheet {
+    background-color: var(--bg);
+    transition: background-color 0.35s ease;
   }
 
-  .container-custom {
-    @apply max-w-[1200px] xl:max-w-[1440px] mx-auto px-5 sm:px-6 lg:px-8 xl:px-10;
+  /* Narrow content column used by every section */
+  .column {
+    @apply w-full max-w-[880px] mx-auto px-5 sm:px-8;
   }
 
-  .section-label {
-    @apply inline-flex items-center gap-2 text-xs font-medium tracking-[0.12em] uppercase mb-5;
-    color: var(--violet);
+  /* Thin vertical guide lines on both sides of the column */
+  .guides {
+    position: relative;
   }
-  .section-label::before {
+  .guides::before,
+  .guides::after {
     content: "";
-    @apply w-5 h-px block;
-    background-color: var(--violet);
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: var(--guide);
+    pointer-events: none;
+    z-index: 0;
   }
-  .section-label.centered {
-    @apply justify-center;
+  .guides::before {
+    left: max(12px, calc(50% - 470px));
   }
-  .section-label.centered::before {
-    @apply hidden;
-  }
-
-  .heading-xl {
-    @apply font-display font-bold leading-[1.05] tracking-tight;
-    font-size: clamp(2rem, 4vw, 3rem);
-    color: var(--ink);
-  }
-
-  .gradient-violet {
-    background: radial-gradient(
-      ellipse 70% 60% at 70% 50%,
-      color-mix(in srgb, var(--violet) 10%, transparent),
-      transparent
-    );
+  .guides::after {
+    right: max(12px, calc(50% - 470px));
   }
 
-  /* Hide scrollbar but keep functionality */
+  .section-y {
+    @apply py-16 sm:py-24;
+  }
+
   .scrollbar-hide {
     scrollbar-width: none;
     -ms-overflow-style: none;
@@ -121,58 +121,28 @@
 /* Cursor */
 .cursor-dot {
   position: fixed;
-  width: 10px;
-  height: 10px;
-  background: var(--violet);
+  left: -100px;
+  top: -100px;
+  width: 8px;
+  height: 8px;
+  background: var(--accent);
   border-radius: 50%;
   pointer-events: none;
   z-index: 9999;
-  mix-blend-mode: difference;
   transform: translate(-50%, -50%);
-  transition: transform 0.1s ease;
 }
 .cursor-ring {
   position: fixed;
-  width: 36px;
-  height: 36px;
-  border: 1.5px solid var(--violet);
+  left: -100px;
+  top: -100px;
+  width: 32px;
+  height: 32px;
+  border: 1.5px solid var(--accent);
   border-radius: 50%;
   pointer-events: none;
   z-index: 9998;
   transform: translate(-50%, -50%);
-  transition: all 0.12s ease;
-  opacity: 0.5;
-}
-
-/* Grid background */
-.hero-grid {
-  position: absolute;
-  inset: 0;
-  background-image: linear-gradient(var(--border) 1px, transparent 1px),
-    linear-gradient(90deg, var(--border) 1px, transparent 1px);
-  background-size: 64px 64px;
-  mask-image: radial-gradient(
-    ellipse 80% 80% at 50% 50%,
-    black 30%,
-    transparent 100%
-  );
-  pointer-events: none;
-}
-
-/* Pulse animation for green dot */
-@keyframes pulse-green {
-  0%,
-  100% {
-    opacity: 1;
-    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.4);
-  }
-  50% {
-    opacity: 0.8;
-    box-shadow: 0 0 0 6px rgba(34, 197, 94, 0);
-  }
-}
-.animate-pulse-green {
-  animation: pulse-green 2s infinite;
+  opacity: 0.4;
 }
 
 /* Client logos marquee */
@@ -181,27 +151,20 @@
   100% { transform: translateX(-50%); }
 }
 .animate-marquee-clients {
-  animation: marquee-clients 24s linear infinite;
+  animation: marquee-clients 28s linear infinite;
 }
 .animate-marquee-clients:hover {
   animation-play-state: paused;
 }
 
-/* FAQ accordion */
-.faq-answer {
-  max-height: 0;
-  overflow: hidden;
-  transition: max-height 0.4s ease, padding-bottom 0.3s ease;
-}
-.faq-answer.open {
-  max-height: 300px;
-  padding-bottom: 1.25rem;
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee-clients {
+    animation: none;
+  }
 }
 
-/* Responsive: ensure text doesn't overflow */
 @media (max-width: 640px) {
   h1, h2, h3 {
-    word-break: break-word;
     overflow-wrap: break-word;
   }
 }
