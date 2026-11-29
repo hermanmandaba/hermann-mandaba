@@ -1,162 +1,123 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { ArrowRight, MessageCircle, PenTool, Code2, Rocket } from "lucide-react";
+import { useRef, useState } from "react";
+import { motion, useScroll, useSpring, useMotionValueEvent } from "framer-motion";
+import { MessageCircle, PenTool, Code2, Rocket } from "lucide-react";
 import { useLang } from "@/lib/context";
-import { SectionLabel } from "@/components/ui/SectionLabel";
 import { processSteps } from "@/lib/data";
+import { SectionHeading } from "@/components/ui/SectionHeading";
+import { cn } from "@/lib/utils";
 
-const STEP_ICONS = [
-  MessageCircle,
-  PenTool,
-  Code2,
-  Rocket,
-];
+const STEP_ICONS = [MessageCircle, PenTool, Code2, Rocket];
 
 export function Process() {
   const { t, lang } = useLang();
   const steps = processSteps[lang];
+  const listRef = useRef<HTMLOListElement>(null);
 
-  const scrollToCta = () => {
-    const el = document.querySelector("#cta");
-    if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 72, behavior: "smooth" });
-  };
+  // Progress of the timeline as it crosses the middle of the screen (0 → 1)
+  const { scrollYProgress } = useScroll({
+    target: listRef,
+    offset: ["start 60%", "end 60%"],
+  });
+  const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 24, restDelta: 0.001 });
+
+  // Number of steps reached so far, used to light up dots, badges and icons
+  const [reached, setReached] = useState(0);
+  useMotionValueEvent(scrollYProgress, "change", (v) => {
+    const next = v <= 0 ? 0 : Math.min(steps.length, Math.floor(v * (steps.length - 1) + 0.15) + 1);
+    setReached((prev) => (prev === next ? prev : next));
+  });
 
   return (
-    <section id="process" className="section-padding">
-      <div className="container-custom">
-        {/* Header */}
-        <div className="text-center mb-16">
-          <SectionLabel centered>{t.process.sectionLabel}</SectionLabel>
-          <h2
-            className="font-display font-bold leading-none tracking-tight mb-4"
-            style={{ fontSize: "clamp(2rem, 4vw, 3rem)", color: "var(--ink)", letterSpacing: "-0.03em" }}
-          >
-            {t.process.titleLine1}{" "}
-            <em className="not-italic" style={{ color: "var(--violet)" }}>
-              {t.process.titleHighlight}
-            </em>
-            {t.process.titleLine3}
-          </h2>
-          <p className="text-[var(--muted)] max-w-lg mx-auto leading-relaxed text-sm sm:text-base">
-            {t.process.subtitle}
-          </p>
+    <section id="process" className="section-y">
+      <div className="column">
+        <SectionHeading title={t.process.title} subtitle={t.process.subtitle} />
+
+        {/* Overall progress bar */}
+        <div className="max-w-[600px] mx-auto mb-10 flex items-center gap-3">
+          <div className="flex-1 h-1.5 rounded-full bg-[var(--soft)] border border-[var(--border)] overflow-hidden">
+            <motion.div
+              className="h-full rounded-full bg-[var(--accent)] origin-left"
+              style={{ scaleX: progress }}
+            />
+          </div>
+          <span className="text-[11px] tabular-nums text-[var(--muted)] w-10 text-right">
+            {reached}/{steps.length}
+          </span>
         </div>
 
-        {/* Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-14">
-          {steps.map((step, i) => (
-            <motion.div
-              key={step.number}
-              initial={{ opacity: 0, y: 32 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: i * 0.1 }}
-              className="group relative flex flex-col rounded-2xl border overflow-hidden transition-all duration-300 hover:-translate-y-1.5"
-              style={{
-                background: "var(--card)",
-                borderColor: "var(--border)",
-              }}
-              onMouseEnter={(e) => {
-                (e.currentTarget as HTMLElement).style.borderColor = "var(--violet)";
-                (e.currentTarget as HTMLElement).style.boxShadow =
-                  "0 20px 48px color-mix(in srgb, var(--violet) 12%, transparent)";
-              }}
-              onMouseLeave={(e) => {
-                (e.currentTarget as HTMLElement).style.borderColor = "var(--border)";
-                (e.currentTarget as HTMLElement).style.boxShadow = "none";
-              }}
-            >
-              {/* Top accent bar */}
-              <div
-                className="h-1 w-full transition-all duration-300"
-                style={{
-                  background: "color-mix(in srgb, var(--violet) 30%, transparent)",
-                }}
-              />
-              <div
-                className="absolute top-0 left-0 h-1 w-0 group-hover:w-full transition-all duration-500 rounded-tr-full"
-                style={{ background: "var(--violet)" }}
-              />
+        <ol ref={listRef} className="relative max-w-[600px] mx-auto">
+          {/* Track + animated fill */}
+          <span aria-hidden className="absolute left-[7px] sm:left-[92px] top-3 bottom-3 w-px bg-[var(--border)]" />
+          <motion.span
+            aria-hidden
+            className="absolute left-[6px] sm:left-[91px] top-3 bottom-3 w-[3px] rounded-full bg-[var(--accent)] origin-top"
+            style={{ scaleY: progress }}
+          />
 
-              <div className="p-6 flex flex-col flex-1 relative">
-                {/* Watermark number */}
-                <span
-                  className="absolute -top-2 right-4 font-display font-black select-none pointer-events-none transition-opacity duration-300 opacity-[0.18] group-hover:opacity-[0.35]"
-                  style={{
-                    fontSize: "6rem",
-                    lineHeight: 1,
-                    color: "var(--violet)",
-                  }}
-                >
-                  {step.number}
-                </span>
-
-                {/* Icon */}
-                <div
-                  className="w-14 h-14 rounded-2xl flex items-center justify-center mb-6 flex-shrink-0 transition-transform duration-300 group-hover:scale-110"
-                  style={{
-                    background: "linear-gradient(135deg, color-mix(in srgb, var(--violet) 20%, transparent), color-mix(in srgb, var(--violet) 8%, transparent))",
-                    border: "1px solid color-mix(in srgb, var(--violet) 20%, transparent)",
-                    color: "var(--violet)",
-                  }}
-                >
-                  {(() => { const Icon = STEP_ICONS[i]; return <Icon size={24} strokeWidth={1.8} />; })()}
+          {steps.map((step, i) => {
+            const Icon = STEP_ICONS[i % STEP_ICONS.length];
+            const isReached = i < reached;
+            return (
+              <motion.li
+                key={step.number}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-40px" }}
+                transition={{ duration: 0.55 }}
+                className="relative grid grid-cols-[16px_1fr] sm:grid-cols-[100px_1fr] gap-4 sm:gap-6 pb-8 last:pb-0"
+              >
+                <div className="relative pt-4">
+                  <span
+                    className={cn(
+                      "absolute left-[2px] sm:left-[87px] top-[21px] w-[11px] h-[11px] rounded-full border-2 transition-all duration-500",
+                      isReached
+                        ? "bg-[var(--accent)] border-[var(--accent)] scale-110 shadow-[0_0_0_4px_var(--accent-soft)]"
+                        : "bg-[var(--bg)] border-[var(--faint)]"
+                    )}
+                  />
+                  <span
+                    className={cn(
+                      "hidden sm:inline-block px-2.5 py-1 rounded-full text-[10px] border transition-colors duration-500",
+                      isReached
+                        ? "text-[var(--accent)] border-[var(--accent)] bg-[var(--accent-soft)]"
+                        : "text-[var(--faint)] border-[var(--border)]"
+                    )}
+                  >
+                    {t.process.stepLabel} {step.number}
+                  </span>
                 </div>
 
-                {/* Step badge */}
-                <span
-                  className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest mb-3"
-                  style={{ color: "var(--violet)" }}
+                <div
+                  className={cn(
+                    "rounded-2xl border bg-[var(--card)] overflow-hidden transition-colors duration-500",
+                    isReached ? "border-[color-mix(in_srgb,var(--accent)_35%,var(--border))]" : "border-[var(--border)]"
+                  )}
+                  style={{ boxShadow: "var(--shadow)" }}
                 >
-                  <span
-                    className="w-3 h-px inline-block"
-                    style={{ background: "var(--violet)" }}
-                  />
-                  {t.process.sectionLabel} {step.number}
-                </span>
-
-                {/* Title */}
-                <h3
-                  className="font-display font-bold leading-snug mb-3 transition-colors duration-200 group-hover:text-[var(--violet)]"
-                  style={{ fontSize: "clamp(0.95rem, 1.5vw, 1.05rem)", color: "var(--ink)" }}
-                >
-                  {step.title}
-                </h3>
-
-                {/* Description */}
-                <p className="text-xs text-[var(--muted)] leading-relaxed flex-1">
-                  {step.description}
-                </p>
-
-                {/* Bottom connector arrow (hidden on last card) */}
-                {i < steps.length - 1 && (
-                  <div
-                    className="hidden lg:flex absolute -right-3 top-1/2 -translate-y-1/2 w-6 h-6 items-center justify-center rounded-full z-10 border"
-                    style={{
-                      background: "var(--card)",
-                      borderColor: "var(--border)",
-                      color: "var(--violet)",
-                    }}
-                  >
-                    <ArrowRight size={10} />
+                  <div className="flex items-start justify-between gap-4 px-5 py-4 bg-[var(--soft)] border-b border-[var(--border)]">
+                    <div>
+                      <span className="sm:hidden text-[10px] text-[var(--faint)]">
+                        {t.process.stepLabel} {step.number}
+                      </span>
+                      <h3 className="font-semibold text-[15px] text-[var(--ink)]">{step.title}</h3>
+                    </div>
+                    <span
+                      className={cn(
+                        "w-9 h-9 rounded-full flex items-center justify-center flex-shrink-0 transition-all duration-500",
+                        isReached ? "bg-[var(--accent)] text-white rotate-0" : "bg-[var(--card)] text-[var(--faint)] border border-[var(--border)] -rotate-12"
+                      )}
+                    >
+                      <Icon size={16} strokeWidth={1.8} />
+                    </span>
                   </div>
-                )}
-              </div>
-            </motion.div>
-          ))}
-        </div>
-
-        {/* CTA */}
-        <div className="flex justify-center">
-          <button
-            onClick={scrollToCta}
-            className="inline-flex items-center gap-2 px-6 py-3 text-sm font-medium bg-[var(--violet)] text-white rounded-xl hover:bg-[var(--violet-light)] transition-all hover:-translate-y-0.5 shadow-[0_6px_24px_color-mix(in_srgb,var(--violet)_25%,transparent)]"
-          >
-            {t.process.cta}
-            <ArrowRight size={14} />
-          </button>
-        </div>
+                  <p className="px-5 py-4 text-[13px] leading-relaxed text-[var(--muted)]">{step.description}</p>
+                </div>
+              </motion.li>
+            );
+          })}
+        </ol>
       </div>
     </section>
   );
