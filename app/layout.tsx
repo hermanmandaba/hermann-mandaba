@@ -16,16 +16,42 @@ const serif = Instrument_Serif({
 const hand = Caveat({ subsets: ["latin"], variable: "--font-hand", display: "swap" });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.hermann-mandaba.com"),
   title: "Hermann Mandaba — Full-Stack Developer",
   description:
     "Portfolio professionnel de Hermann Mandaba, développeur web full-stack spécialisé en React, Next.js, TypeScript, Node.js.",
   keywords: ["developer", "full-stack", "react", "next.js", "typescript", "portfolio"],
   authors: [{ name: "Hermann Mandaba" }],
+  alternates: {
+    canonical: "/",
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
   openGraph: {
     title: "Hermann Mandaba — Full-Stack Developer",
     description:
       "Je conçois et développe des applications web modernes, performantes et évolutives.",
     type: "website",
+    url: "/",
+    siteName: "Hermann Mandaba",
+    locale: "fr_FR",
+    images: [
+      {
+        url: "/projects/portfolio.jpg",
+        width: 1280,
+        height: 609,
+        alt: "Portfolio de Hermann Mandaba",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Hermann Mandaba — Full-Stack Developer",
+    description:
+      "Je conçois et développe des applications web modernes, performantes et évolutives.",
+    images: ["/projects/portfolio.jpg"],
   },
 };
 
